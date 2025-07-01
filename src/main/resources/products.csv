@@ -1,0 +1,12 @@
+id,name,color,size,style,price,imageUrl
+1,Classic White Tee,white,S,casual,14.99,src/assets/products/casual-white.png
+2,Denim Blue Jeans,blue,M,denim,49.5,src/assets/products/denim-blue.png
+3,Black Leather Jacket,black,L,outerwear,129.99,src/assets/products/outwear-black.png
+4,Floral Summer Dress,pink,M,formal,79,src/assets/products/summer-pink.png
+5,Classic White Tee,grey,XL,casual,39.95,src/assets/products/hoodie-grey.png
+6,Navy Chino Shorts,navy,L,casual,24.5,src/assets/products/chinos-navy.png
+7,Striped Polo Shirt,green,S,smart,29.99,src/assets/products/polo-striped.png
+8,Striped polo shirt,blue,M,sport,59.99,src/assets/products/striped-blue.png
+9,Beige Trench Coat,beige,M,outerwear,348.57,src/assets/products/burberry-brown.png
+10,Black Skinny Jeans,black,S,denim,54.99,src/assets/products/skinny-jeans-black.png
+11,Summwe Cider ,white,M,formal,80.34,src/assets/products/summer-pink.png
