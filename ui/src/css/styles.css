@@ -105,7 +105,7 @@ C
 }
 
 /* Category Bar */
-.category-bar {
+.category-bar, .attribute-bar {
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
@@ -113,7 +113,7 @@ C
     margin-bottom: 30px;
 }
 
-.category-pill {
+.category-pill, .attribute-pills {
     padding: 8px 16px;
     background-color: #FFF;
     border: 1px solid #DDD;
@@ -125,11 +125,11 @@ C
     transition: background-color 0.2s, box-shadow 0.2s;
 }
 
-.category-pill:hover {
+.category-pill, .attribute-pills:hover {
     background-color: #F0F0F0;
 }
 
-.category-pill.selected {
+.category-pill.selected, .attribute-pills.selected {
     background-color: #FF8C00;
     color: #FFF;
     border-color: #FF8C00;
@@ -225,4 +225,110 @@ C
     font-size: 20px;
     font-weight: bold;
     color: #FF8C00;
+}
+
+/*** *Pagination* ****/
+
+/* Pagination container */
+.pagination {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    justify-content: center;
+    align-items: center;
+    margin: 32px 0;
+    font-size: 14px;
+    user-select: none;
+}
+
+/* Prev / Next buttons */
+.pagination button {
+    background-color: #ffffff;
+    border: 1px solid #ddd;
+    padding: 8px 16px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: background-color 0.2s, border-color 0.2s;
+}
+
+.pagination button:hover:not(:disabled) {
+    background-color: #f0f0f0;
+}
+
+.pagination button:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+    background-color: #fafafa;
+}
+
+/* Info text */
+.pagination .info {
+    margin: 0 8px;
+    color: #555;
+    white-space: nowrap;
+}
+
+/* Direct page buttons (optional) */
+.pagination .pages {
+    display: flex;
+    gap: 6px;
+}
+
+.pagination .page-btn {
+    min-width: 32px;
+    padding: 6px 10px;
+    border-radius: 6px;
+    border: 1px solid #ddd;
+    background-color: #fff;
+    cursor: pointer;
+    font-weight: 500;
+    transition: background-color 0.2s, border-color 0.2s;
+}
+
+.pagination .page-btn:hover:not(.active) {
+    background-color: #f5f5f5;
+}
+
+.pagination .page-btn.active {
+    background-color: #FF8C00;
+    color: #fff;
+    border-color: #FF8C00;
+}
+
+.pagination .ellipsis {
+    display: inline-block;
+    padding: 8px 12px;
+    color: #777;
+    font-size: 14px;
+}
+
+
+/*** Show full Modal****/
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(0, 0, 0, 0.6);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+}
+
+.modal-content {
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+    max-width: 90vw;
+    max-height: 90vh;
+    display: flex;
+}
+
+.full-image-modal {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
 }

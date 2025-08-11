@@ -1,19 +1,18 @@
 package org.nu.recommender.controller;
 
 import io.swagger.v3.oas.annotations.Operation;
-import io.swagger.v3.oas.annotations.Parameter;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.responses.ApiResponses;
 import io.swagger.v3.oas.annotations.tags.Tag;
-import org.nu.recommender.data.Product;
+import org.nu.recommender.dto.ProductPage;
 import org.nu.recommender.service.ProductService;
-import org.springframework.web.bind.annotation.CrossOrigin;
+import org.springframework.http.CacheControl;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
-import java.math.BigDecimal;
-import java.util.List;
+import java.util.concurrent.TimeUnit;
 
 @RestController(value = "/api")
 @Tag(name = "Products", description = "Filter and retrieve products by user criteria")
@@ -33,14 +32,21 @@ public class ProductController {
     })
 //    @CrossOrigin("http://localhost:3000/")
     @GetMapping("/products")
-    public List<Product> getProducts(
-            @Parameter(description = "Color name, e.g. red") @RequestParam(required = false) String color,
-            @Parameter(description = "Size, e.g. M, L") @RequestParam(required = false) String size,
-            @Parameter(description = "Style category") @RequestParam(required = false) String style,
-            @Parameter(description = "Minimum price") @RequestParam(required = false) BigDecimal minPrice,
-            @Parameter(description = "Maximum price") @RequestParam(required = false) BigDecimal maxPrice
+    public ResponseEntity<ProductPage> getProducts(
+            @RequestParam(defaultValue = "0") int page,
+            @RequestParam(defaultValue = "20") int size,
+            @RequestParam(required = false) String category,
+            @RequestParam(required = false) String color,
+            @RequestParam(name = "clothingSize", required = false) String sex
     ) {
-        return productService.filter(color, size, style, minPrice, maxPrice);
+        if (page < 0) page = 0;
+        if (size <= 0) size = 20;
+
+        CacheControl cacheControl = CacheControl.maxAge(60, TimeUnit.SECONDS)
+                .mustRevalidate();
+        ProductPage productPage = productService.filteredPage(category, color, sex, page, size);
+        return ResponseEntity.ok()
+                .cacheControl(cacheControl).body(productPage);
     }
 
 }
