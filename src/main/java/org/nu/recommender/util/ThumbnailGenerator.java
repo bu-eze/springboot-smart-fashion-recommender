@@ -33,8 +33,9 @@ public class ThumbnailGenerator {
     }
 
     public static void main(String[] args) throws Exception {
-        Path source = Paths.get("images/newImg/images");
-        Path thumbs = Paths.get("images/product/thumbs");
+        Path baseDir = Paths.get("C:", "Users", "Calisceo", "Pictures", "images");
+        Path source = Paths.get(baseDir + "fullImages");
+        Path thumbs = Paths.get(  baseDir + "thumbs");
         generateThumbnails(source, thumbs);
     }
 }

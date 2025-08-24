@@ -2,7 +2,7 @@ package org.nu.recommender.dto;
 
 import lombok.AllArgsConstructor;
 import lombok.Getter;
-import org.nu.recommender.data.Product;
+import org.nu.recommender.model.Product;
 
 import java.util.List;
 

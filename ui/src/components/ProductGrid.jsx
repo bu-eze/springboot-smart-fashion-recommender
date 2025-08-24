@@ -1,8 +1,8 @@
 import React from 'react';
 import ProductCard from './ProductCard';
-import '../css/styles.css';
+// import '../css/styles.css';
 
-export default function ProductGrid({ products, onClickImage }) {
+export default function ProductGrid({ products }) {
     const columns = 6;
     const rows = Math.ceil(products.length / columns);
     const gap =  20;
@@ -24,7 +24,6 @@ export default function ProductGrid({ products, onClickImage }) {
                 <ProductCard
                     key={prod.id}
                     product={prod}
-                    onClickImage={onClickImage}
                 />
             ))}
         </div>
