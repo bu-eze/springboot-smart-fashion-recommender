@@ -1,4 +1,4 @@
-id,name,color,size,style,price,imageUrl
+id,name,color,size,category,price,imageUrl
 1,Classic White Tee,white,S,casual,14.99,src/assets/products/casual-white.png
 2,Denim Blue Jeans,blue,M,denim,49.5,src/assets/products/denim-blue.png
 3,Black Leather Jacket,black,L,outerwear,129.99,src/assets/products/outwear-black.png

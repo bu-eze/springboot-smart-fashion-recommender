@@ -23,9 +23,6 @@ public class ProductService {
 
     private final ProductRepository productRepository;
 
-    /*new*/
-
-    // ProductService.java (add this alongside your existing methods)
     public List<Product> findRelatedSmart(String id, int limit) {
         Product anchor = productRepository.findById(id).orElseThrow();
 
@@ -46,9 +43,6 @@ public class ProductService {
                 PageRequest.of(0, poolSize, Sort.by(Sort.Direction.DESC, "id"))
         );
         List<Product> pool = poolPage.getContent();
-       /* List<Product> pool = productRepository.candidatePoolByAttrs(
-                id, category, gender, color, season, poolSize
-        );*/
 
         // 2) Score each candidate with interpretable signals
         double anchorPop = dn(anchor.getPopularityScore()); // Double → double
@@ -88,8 +82,7 @@ public class ProductService {
 
     /* ---------- helpers (paste below in ProductService) ---------- */
 
-    // null-safe popularityScore (Double → double)
-    private static double dn(Double v) { return v == null ? 0.0 : v; }
+   private static double dn(Double v) { return v == null ? 0.0 : v; }
 
     // popularity normalization with doubles (log scale)
     private static double normPop(double pop, double maxPop) {
@@ -161,16 +154,12 @@ public class ProductService {
         return (s == null || s.isBlank()) ? null : s;
     }
 
-
-
-    /*end of new*/
-
-    public List<Product> findTop8ByCategoryAndIdNotOrderByPopularityScoreDesc(String id) {
+    /*public List<Product> findTop8ByCategoryAndIdNotOrderByPopularityScoreDesc(String id) {
         Product base = productRepository.findById(id).orElseThrow();
         return productRepository.findTop10ByCategoryAndIdNotOrderByPopularityScoreDesc(
                 base.getCategory(), base.getId()
         );
-    }
+    }*/
 
 
     public ProductPage findPaged(
@@ -193,6 +182,8 @@ public class ProductService {
         season = (season != null && !season.isBlank()) ? season : null;
         description = (description != null && !description.isBlank()) ? description : null;
         clothingSize = (clothingSize != null && !clothingSize.isBlank()) ? clothingSize : null;
+        minPrice = (minPrice != null && minPrice.compareTo(BigDecimal.ONE) >= 0) ? minPrice : null;
+        maxPrice = (maxPrice != null && maxPrice.compareTo(BigDecimal.ONE) <= 100) ? maxPrice : null;
 
         boolean useRelevance = "relevance".equalsIgnoreCase(sort) && q != null;
 

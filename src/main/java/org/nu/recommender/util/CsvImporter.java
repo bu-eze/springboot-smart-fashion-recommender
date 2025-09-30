@@ -9,6 +9,7 @@ import org.springframework.stereotype.Component;
 
 import java.io.BufferedReader;
 import java.io.InputStreamReader;
+import java.math.BigDecimal;
 import java.nio.charset.StandardCharsets;
 
 @Component
@@ -35,7 +36,7 @@ public class CsvImporter implements CommandLineRunner {
             if (header == null) return;
             br.lines().forEach(line -> {
                 String[] c = line.split(",", -1);
-                if (c.length < 10) return; // not enough fields
+                if (c.length < 11) return; // not enough fields
                 Product p = new Product();
                 p.setId(c[0]);
                 p.setGender(c[1]);
@@ -49,12 +50,15 @@ public class CsvImporter implements CommandLineRunner {
                 p.setImageFilename(c[9]);
                 if (c.length > 10) {
                     p.setThumbnailFilename(c[10]);
+                    p.setPrice(new BigDecimal(c[11]));
                     p.setImageUrl(p.getImageFilename());
                     p.setThumbnailUrl(p.getThumbnailFilename());
                 }
                 productRepository.save(p);
             });
             System.out.println("Imported products from CSV into DB: " + productRepository.count());
+        } catch (Exception e) {
+            System.out.println(e.getMessage());
         }
     }
 }

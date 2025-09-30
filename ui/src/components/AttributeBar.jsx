@@ -7,30 +7,30 @@
  * - selected: string (currently selected value)
  * - onSelect: function (value: string) => void, called when a pill is clicked
  */
-export default function AttributeBar ({label, options, selected, onSelect}) {
+import React from 'react';
+import { logStudyEvent } from '../utils/studyLog';
 
-    const selectedValue = typeof selected === 'string' ? selected : String(selected || 'All');
+export default function AttributeBar({ label, options = [], selected, onSelect, field }) {
+    const handle = (val) => {
+        onSelect(val);
+        logStudyEvent({
+            action: 'filter_change',
+            target: '/products',
+            metadata: { [field]: val }
+        });
+    };
 
     return (
         <div className="attribute-bar">
-            <div className="attribute-label">{label}</div>
-            <div className="attribute-pills">
-                {options.map(opt => {
-                    const value = opt || 'All';
-                    const valueStr = String(value);
-                    const isSelected = valueStr.toLowerCase() === selectedValue.toLowerCase();
-
-                    return (
-                        <button
-                            key={valueStr}
-                            onClick={() => onSelect(opt || '')}
-                            className={isSelected ? 'attribute-pill selected' : 'attribute-pill'}
-                        >
-                            {valueStr}
-                        </button>
-                    );
-                })}
-            </div>
+            {options.map(opt => (
+                <button
+                    key={opt}
+                    className={`attribute-pills ${selected === opt ? 'selected' : ''}`}
+                    onClick={() => handle(opt)}
+                >
+                    {opt}
+                </button>
+            ))}
         </div>
     );
 }

@@ -24,6 +24,7 @@ export default function App() {
     const [selectedCategory, setSelectedCategory] = useState(sessionStorage.getItem('selectedCategory') || 'All');
     const [selectedColor, setSelectedColor] = useState(sessionStorage.getItem('selectedColor') || '');
     const [selectedGender, setSelectedGender] = useState(sessionStorage.getItem('selectedGender') || '');
+    const [selectedSeason, setSelectedSeason] = useState(sessionStorage.getItem('selectedSeason') || '');
     const [page, setPage] = useState(0);
     const pageSize = 24;
 
@@ -32,8 +33,9 @@ export default function App() {
             selectedCategory,
             selectedColor,
             selectedGender,
+            selectedSeason,
         }),
-        [selectedCategory, selectedColor, selectedGender]
+        [selectedCategory, selectedColor, selectedGender, selectedSeason]
     );
 
     const [q, setQ] = React.useState(sessionStorage.getItem('q') || '');
@@ -59,6 +61,7 @@ export default function App() {
         sessionStorage.setItem('selectedCategory', selectedCategory);
         sessionStorage.setItem('selectedColor', selectedColor);
         sessionStorage.setItem('selectedGender', selectedGender);
+        sessionStorage.setItem('selectedSeason', selectedSeason);
 
         //min and max price
         sessionStorage.setItem('minPrice', minPrice);
@@ -68,7 +71,7 @@ export default function App() {
 
         // reset to first page on filter change
         setPage(prev => (prev !== 0 ? 0 : prev));
-    }, [selectedCategory, selectedColor, selectedGender]);
+    }, [selectedCategory, selectedColor, selectedGender, selectedSeason]);
 
     //Reset to page 0 on sort change:
     useEffect(() => {
@@ -88,6 +91,7 @@ export default function App() {
         }
         if (debouncedFilters.selectedColor) params.set('color', debouncedFilters.selectedColor);
         if (debouncedFilters.selectedGender) params.set('gender', debouncedFilters.selectedGender);
+        if (debouncedFilters.selectedSeason) params.set('season', debouncedFilters.selectedSeason);
 
         // sort + price
         if (sort) params.set('sort', sort);
@@ -125,23 +129,8 @@ export default function App() {
                     <h1 className="page-title">Jovis Collections</h1>
                 </header>
 
-                    {/*todo: add the search bar*/}
-
                 <SearchBar value={q} onChange={setQ} />
 
-                   {/* <SearchBar
-                        // item={products}
-                    />*/}
-
-                    {/*<SortAndPriceBar
-                        sort={sort}
-                        onSort={(v) => { setSort(v); setPage(0); }}   // change sort → go to page 1
-                        minPrice={minPrice}
-                        maxPrice={maxPrice}
-                        onMinPrice={setMinPrice}
-                        onMaxPrice={setMaxPrice}
-                        onApply={() => { setPage(0); setApplyTick(t => t + 1); }}
-                    />*/}
                     <div className="sort-price-bar">
                         <div className="sort-group">
                             <label htmlFor="sort">Sort</label>

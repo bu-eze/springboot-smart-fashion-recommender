@@ -6,6 +6,8 @@ import lombok.Getter;
 import lombok.RequiredArgsConstructor;
 import lombok.Setter;
 
+import java.math.BigDecimal;
+
 
 @Entity
 @Table(name = "product",
@@ -13,8 +15,8 @@ import lombok.Setter;
                 @Index(name = "idx_product_name", columnList = "productDisplayName"),
                 @Index(name = "idx_product_category", columnList = "category"),
                 @Index(name = "idx_product_color", columnList = "baseColor"),
-                @Index(name = "idx_product_gender", columnList = "gender")
-//                @Index(name="idx_products_price", columnList="price")
+                @Index(name = "idx_product_gender", columnList = "gender"),
+                @Index(name="idx_products_price", columnList="price")
         })
 
 @Getter
@@ -34,8 +36,8 @@ public class Product {
     @Column(name = "usage_type")
     private String usage;
     private String productDisplayName;
-    /*private String size;
-    private BigDecimal price;*/
+    /*private String size;*/
+    private BigDecimal price;
     private String imageFilename;
     private String thumbnailFilename;
 

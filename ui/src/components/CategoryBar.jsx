@@ -1,16 +1,23 @@
 import React from 'react';
-import '/src/css/styles.css';
+import { logStudyEvent } from '../utils/studyLog';
 
-export default function CategoryBar({ categories, selected, onSelect }) {
+export default function CategoryBar({ categories = [], selected, onSelect }) {
+    const handleClick = (cat) => {
+        onSelect(cat);
+        logStudyEvent({
+            action: 'filter_change',
+            target: '/products',
+            metadata: { category: cat }
+        });
+    };
+
     return (
         <div className="category-bar">
             {categories.map(cat => (
                 <button
                     key={cat}
-                    onClick={() => onSelect(cat)}
-                    className={
-                        cat === selected ? 'category-pill selected' : 'category-pill'
-                    }
+                    className={`category-pill ${selected === cat ? 'selected' : ''}`}
+                    onClick={() => handleClick(cat)}
                 >
                     {cat}
                 </button>

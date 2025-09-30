@@ -1,5 +1,6 @@
-
+// src/components/Pagination.jsx
 import React from 'react';
+import { logStudyEvent } from '../utils/studyLog';   // ✅ added
 
 export default function Pagination({ page, totalPages, onPrev, onNext, setPage }) {
     if (!totalPages || totalPages <= 1) return null;
@@ -12,24 +13,46 @@ export default function Pagination({ page, totalPages, onPrev, onNext, setPage }
     }
 
     const pages = [];
-    // always show first
     if (range[0] > 0) {
         pages.push(0);
         if (range[0] > 1) pages.push('start-ellipsis');
     }
-
-    // then the “window”
     pages.push(...range);
-
-    // always show last
     if (range[range.length - 1] < totalPages - 1) {
         if (range[range.length - 1] < totalPages - 2) pages.push('end-ellipsis');
         pages.push(totalPages - 1);
     }
 
+    const handlePageClick = (p) => {
+        setPage(p);
+        logStudyEvent({
+            action: 'pagination',
+            target: '/products',
+            metadata: { page: p, totalPages }
+        });
+    };
+
+    const handlePrev = () => {
+        onPrev();
+        logStudyEvent({
+            action: 'pagination_prev',
+            target: '/products',
+            metadata: { page, totalPages }
+        });
+    };
+
+    const handleNext = () => {
+        onNext();
+        logStudyEvent({
+            action: 'pagination_next',
+            target: '/products',
+            metadata: { page, totalPages }
+        });
+    };
+
     return (
         <div className="pagination">
-            <button onClick={onPrev} disabled={page === 0} aria-label="Previous">
+            <button onClick={handlePrev} disabled={page === 0} aria-label="Previous">
                 ‹ Previous
             </button>
 
@@ -37,15 +60,15 @@ export default function Pagination({ page, totalPages, onPrev, onNext, setPage }
                 if (p === 'start-ellipsis' || p === 'end-ellipsis') {
                     return (
                         <span key={p + idx} className="ellipsis">
-              …
-            </span>
+                          …
+                        </span>
                     );
                 }
                 return (
                     <button
                         key={p}
                         className={`page-btn${p === page ? ' active' : ''}`}
-                        onClick={() => setPage(p)}
+                        onClick={() => handlePageClick(p)}
                     >
                         {p + 1}
                     </button>
@@ -53,7 +76,7 @@ export default function Pagination({ page, totalPages, onPrev, onNext, setPage }
             })}
 
             <button
-                onClick={onNext}
+                onClick={handleNext}
                 disabled={page + 1 >= totalPages}
                 aria-label="Next"
             >
